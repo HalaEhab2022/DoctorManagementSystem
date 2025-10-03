@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Doctor>
+
+<h1>Book Appointment</h1>
+
+
+<form class="row g-3">
+    <div class="col-auto">
+        <label for="searchName" class="visually-hidden">Name</label> 
+        <input type="text" class="form-control" id="searchName" name="Name" placeholder="Name" value="@ViewBag.name">
+    </div>
+
+
+    @* <div class="col-auto">
+        <label for="searchSpecialization" class="visually-hidden">Specialization</label>
+        <input type="text" class="form-control" id="searchSpecialization" name="Specialization" placeholder="Specialization">
+    </div> *@
+
+    <div class="col-auto">
+        <select name="specializationId" class="form-select" aria-label="Default select example">
+        @* <select class="form-control" aria-label="Default select example"> *@
+            <option selected>Specialization</option>
+            @foreach (var item in ViewBag.specializations)
+            {
+                if (item.Id == ViewBag.specializationId)
+                {
+                    <option value="@item.Id" selected>@item.Name</option>
+                }
+                else
+                {
+                    <option value="@item.Id" >@item.Name</option>
+
+                }
+
+            }
+    </select>
+    </div>
+
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary mb-3">Search</button>
+    </div>
+</form>
+
+
+
+<div class="row">
+    @foreach(var item in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                 @* <img class="card-img" src="~/images/@item.Img" style="width: 100%; height: auto;" alt="Doctor Image"> *@
+                  <img class="card-img" src="~/images/doctor1.jpg" style="width: 100%; height: auto;" alt="Doctor Image"> 
+
+
+                <div class="card-body">
+                    <h5 class="card-title">@item.Name</h5>
+                    <p class="card-text">Specialization: @item.specialization.Name</p>
+                    <a href="/Home/BookAppointment/@item.Id" class="btn btn-primary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="row d-flex ">
+    <nav aria-label="d-flex justify-content-center" style="justify-content:center; display:flex">
+        <ul class="pagination">
+           
+            @if (ViewBag.currentPage > 1)
+            {
+                <li class="page-item"><a href="?page=@(ViewBag.currentPage - 1)" class="page-link">Previous</a></li>
+            }
+           
+            @for (var i = 1; i <= ViewBag.totalPages ; i++)
+            {
+                <li class="page-item"><a class="page-link" href="?page=@i">@i</a></li>
+            }
+
+            @if (ViewBag.currentPage < ViewBag.totalPages)
+            {
+                <li class="page-item"><a class="page-link" href="?page=@(ViewBag.currentPage + 1)">Next</a></li>
+            }
+
+           
+        </ul>
+    </nav>
+</div>
+
+
+
